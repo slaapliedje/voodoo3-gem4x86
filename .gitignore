@@ -1,0 +1,4 @@
+tosx86/obj/
+tosx86/*.a
+tosx86/*.TOS
+tosx86/*.TOS.elf

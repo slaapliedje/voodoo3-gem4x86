@@ -91,7 +91,7 @@ extern int __cdecl klvfprintf(FILE        *stream,
 static FILE *gdbg_msgfile;	// GDBG info/error file
 #else /* #ifdef KERNEL */
 
-#if !defined(__linux__) && !defined(__MINGW32__)
+#if !defined(__linux__) && !defined(__MINGW32__) && !defined(__TOSX86__)
 static FILE *gdbg_msgfile = stdout;	// GDBG info/error file
 #else
 static FILE *gdbg_msgfile;
