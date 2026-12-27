@@ -2,3 +2,5 @@ tosx86/obj/
 tosx86/*.a
 tosx86/*.TOS
 tosx86/*.TOS.elf
+tosx86/ovl/obj/
+tosx86/ovl/*.OVL
