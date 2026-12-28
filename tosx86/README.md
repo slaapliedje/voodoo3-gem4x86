@@ -1,11 +1,16 @@
-# Glide 3 for TOS/x86
+# 3dfx's Glide for gem4x86
 
-3dfx's Glide 3.10 for the Voodoo 3 and Banshee (h3) as a static library for TOS/x86, from github.com/sezero/glide.
-`tosx86/build.sh` makes `libglide3.a`, `tosx86/tests.sh tri patch` the test programs. Glide's DOS code is used
-almost as it is; `fxtos.c` takes the place of its DPMI and VESA parts and talks to the kernel (XBIOS X_SCRLEND and X_GLIDE).
-The licence is 3dfx's (LICENSE): changes to Glide stay open.
+For the Voodoo 3 and Banshee (h3) on [gem4x86](https://github.com/slaapliedje/gem4x86), from 3dfx's source as
+[kept by Ozkan Sezer and others](https://github.com/sezero/glide). Not made or approved by 3dfx, whose trademark the name is.
 
-## GLIDE2X.OVL
+| | For | Made by | Goes to |
+|---|---|---|---|
+| `GLIDE2X.DLL` | Windows programs | `tosx86/win/build.sh` (mingw) | `C:\WINDOWS\SYSTEM` |
+| `GLIDE2X.OVL` | DOS programs | `tosx86/ovl/build.sh` (Open Watcom in `$WATCOM`) | the game's folder, in the place of its own |
+| `libglide3.a` | gem4x86's own programs, Glide 3.10 | `tosx86/build.sh` (gem4x86's SDK) | |
 
-`tosx86/ovl/build.sh` makes Glide 2 for the same cards as the overlay that DOS games load (Open Watcom in `$WATCOM`).
-It has no 3DNow! code yet. Tomb Raider runs with it.
+`GLIDE2X.DLL` works on gem4x86 only, not on Windows: the kernel lends it the screen and the card (`tosx86/fxtos.c`).
+
+Tried on one PC, an AMD K6-III+ with a Voodoo 3: Unreal Tournament (Windows), Tomb Raider (DOS). There is no 3DNow! code in it yet.
+
+The licence is 3dfx's, in `LICENSE`: changes to Glide stay open. Without any warranty.

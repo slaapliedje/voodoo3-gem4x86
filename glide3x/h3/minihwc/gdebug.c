@@ -1,3 +1,4 @@
+/* Changed for gem4x86 (TOS/x86) in December 2026: see "git log" of github.com/slaapliedje/voodoo3-gem4x86 */
 #include "vxd.h"
 
 /*

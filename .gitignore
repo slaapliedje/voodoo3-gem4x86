@@ -4,3 +4,5 @@ tosx86/*.TOS
 tosx86/*.TOS.elf
 tosx86/ovl/obj/
 tosx86/ovl/*.OVL
+tosx86/win/obj/
+tosx86/win/*.DLL

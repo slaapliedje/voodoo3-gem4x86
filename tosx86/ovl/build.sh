@@ -1,7 +1,7 @@
 #!/bin/bash
 # GLIDE2X.OVL for DOS programs: Glide 2 for the Voodoo 3 (h3), built with Open Watcom
 cd "$(dirname "$0")/../.." || exit 1
-export WATCOM=${WATCOM:-$HOME/dev/toolchains/watcom}
+export WATCOM=${WATCOM:-/opt/watcom}
 export PATH=$WATCOM/binl64:$PATH INCLUDE=$WATCOM/h
 O=tosx86/ovl/obj; H=glide2x/h3; S=swlibs
 DEF="-D__DOS__ -D__DOS32__ -DINIT_DOS -DGLIDE_HW_TRI_SETUP=1 -DGLIDE_INIT_HWC -DGLIDE_PACKED_RGB=0 -DGLIDE_TRI_CULLING=1 -DGLIDE_LIB=1 -DH3 -DGLIDE_USE_C_TRISETUP=1 -DUSE_PACKET_FIFO=1 -DGLIDE_PACKET3_TRI_SETUP=1 $EXTRA"

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Glide 3 for the Voodoo 3 (h3) as a static library for TOS/x86: tosx86/libglide3.a
 cd "$(dirname "$0")/.." || exit 1
-export PATH=$HOME/dev/tosx86-sdk/bin:$PATH
+export PATH=${TOSX86_SDK:-$PWD/../tosx86-sdk}/bin:$PATH
 O=tosx86/obj; H=glide3x/h3; S=swlibs
 DEF="-D__DJGPP__=2 -D__TOSX86__ -D__DOS__ -D__DOS32__ -DGLIDE3 -DGLIDE3_ALPHA -DGLIDE_HW_TRI_SETUP=1 -DGLIDE_INIT_HWC -DGLIDE_PACKED_RGB=0 -DGLIDE_PACKET3_TRI_SETUP=1 -DGLIDE_TRI_CULLING=1 -DUSE_PACKET_FIFO=1 -DH3 -DGLIDE_USE_C_TRISETUP $EXTRA"
 INC="-Itosx86/include -I$O -I$H/glide3/src -I$H/incsrc -I$H/minihwc -I$H/cinit -I$S/fxmisc -I$S/newpci/pcilib -I$S/fxmemmap -I$S/texus2/lib"
