@@ -51,11 +51,14 @@ void tos_out8(unsigned short p, unsigned char v) { port(p | 0x101ul << 16, v); }
 void tos_out16(unsigned short p, unsigned short v) { port(p | 0x102ul << 16, v); }
 void tos_out32(unsigned short p, unsigned long v) { port(p | 0x104ul << 16, v); }
 
+static int opened, borrowed;           /* a picture of ours is shown; the screen was lent to us here, not before */
 static void leave(void)
 {
 	if (card.size) {
 		__x86_trap14(X_GLIDE, 2L, 0L, 0L);
-		__x86_trap14(X_SCRLEND, 2L, 0L);
+		if (borrowed)
+			__x86_trap14(X_SCRLEND, 2L, 0L);
+		opened = borrowed = 0;
 		card.size = 0;
 	}
 }
@@ -64,12 +67,14 @@ static FxBool start(void)
 {
 	if (card.size)
 		return FXTRUE;
+	borrowed = !(__x86_trap14(X_SCRLEND, 0L, 0L) & 2);
 	if (__x86_trap14(X_SCRLEND, 1L, 0L) != 1)
 		return FXFALSE;
 	card.size = sizeof card;
 	if (__x86_trap14(X_GLIDE, 0L, &card, 0L) != 1) {
 		card.size = 0;
-		__x86_trap14(X_SCRLEND, 2L, 0L);
+		if (borrowed)
+			__x86_trap14(X_SCRLEND, 2L, 0L);
 		return FXFALSE;
 	}
 	{
@@ -115,6 +120,7 @@ FxBool setVideoMode(void *hwnd, int xres, int yres, int refresh, void *hmon)
 	(void)hwnd; (void)hmon;
 	if (!start())
 		return FXFALSE;
+	opened = 1;
 	return h3InitSetVideoMode(gc->bInfo->regInfo.ioPortBase, xres, yres, refresh, FXTRUE);
 }
 #ifdef TOS_GLIDE_DLL                    /* a Windows game may go on in a window: the screen goes back now */
@@ -122,6 +128,20 @@ void resetVideo(void) { leave(); }
 #else
 void resetVideo(void) { }
 #endif
+/* Games ask whether there is a card long before they want it: it is not kept for that. (The mode is set again: looking
+ * at the card moves the picture on the monitor.) */
+void tos_idle(void)
+{
+#ifdef TOS_GLIDE_DLL
+	if (!card.size || opened)
+		return;
+	__x86_trap14(X_GLIDE, 2L, 0L, 0L);
+	if (borrowed)
+		__x86_trap14(X_SCRLEND, 2L, 0L);
+	borrowed = 0;
+	card.size = 0;
+#endif
+}
 FxBool tos_again(void) { return start(); }      /* grSstWinOpen after grSstWinClose: before the chip is touched */
 #ifndef GR_MIN_RESOLUTION               /* Glide 2 */
 #define GR_MIN_RESOLUTION 0

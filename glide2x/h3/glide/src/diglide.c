@@ -1,3 +1,4 @@
+/* Changed for gem4x86 (TOS/x86) in December 2026: see "git log" of github.com/slaapliedje/voodoo3-gem4x86 */
 /*
 ** THIS SOFTWARE IS SUBJECT TO COPYRIGHT PROTECTION AND IS OFFERED ONLY
 ** PURSUANT TO THE 3DFX GLIDE GENERAL PUBLIC LICENSE. THERE IS NO RIGHT
@@ -333,6 +334,9 @@ GR_DIENTRY(grGlideInit, void, (void))
   _grResetTriStats();
 #else
   grResetTriStats();
+#endif
+#ifdef TOS_GLIDE_DLL
+  { extern void tos_idle(void); tos_idle(); }
 #endif
   GDBG_INFO(281,"grGlideInit --done---------------------------------------\n");
 } /* grGlideInit */
