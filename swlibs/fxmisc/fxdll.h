@@ -52,7 +52,10 @@
 
 #if defined(FX_DLL_DEFINITION)
   #if defined(FX_DLL_ENABLE)
-    #if defined(__MSC__) || defined (__MINGW32__)
+    #if defined(TOS_GLIDE_DLL)
+        #define FX_ENTRY
+        #define FX_CALL __attribute__((stdcall))
+    #elif defined(__MSC__) || defined (__MINGW32__)
       #ifndef KERNEL
         #define FX_ENTRY __declspec( dllexport )
         #define FX_EXPORT __declspec( dllexport )
@@ -91,7 +94,7 @@
  * We don't want any of this DLL junk for DJGPP or UNIX
  * so undo what is done above.
  */
-#if defined(__DJGPP__) || defined(__unix__) || defined(macintosh)
+#if !defined(TOS_GLIDE_DLL) && (defined(__DJGPP__) || defined(__unix__) || defined(macintosh))
   #ifdef FX_CALL
     #undef FX_CALL
   #endif

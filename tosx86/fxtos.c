@@ -93,6 +93,10 @@ FxBool setVideoMode(void *hwnd, int xres, int yres, int refresh, void *hmon)
 	return h3InitSetVideoMode(gc->bInfo->regInfo.ioPortBase, xres, yres, refresh, FXTRUE);
 }
 void resetVideo(void) { }
+#ifndef GR_MIN_RESOLUTION               /* Glide 2 */
+#define GR_MIN_RESOLUTION 0
+#define GR_MAX_RESOLUTION 0xF
+#endif
 FxBool checkResolutions(FxBool *list, void *hmon)
 {
 	int r;
