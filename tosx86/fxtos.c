@@ -53,7 +53,11 @@ static FxBool start(void)
 		__x86_trap14(X_SCRLEND, 2L, 0L);
 		return FXFALSE;
 	}
-	atexit(leave);
+	{
+		static int once;
+		if (!once++)
+			atexit(leave);
+	}
 	return FXTRUE;
 }
 
@@ -90,9 +94,16 @@ FxBool setVideoMode(void *hwnd, int xres, int yres, int refresh, void *hmon)
 {
 	GR_DCL_GC;
 	(void)hwnd; (void)hmon;
+	if (!start())
+		return FXFALSE;
 	return h3InitSetVideoMode(gc->bInfo->regInfo.ioPortBase, xres, yres, refresh, FXTRUE);
 }
+#ifdef TOS_GLIDE_DLL                    /* a Windows game may go on in a window: the screen goes back now */
+void resetVideo(void) { leave(); }
+#else
 void resetVideo(void) { }
+#endif
+FxBool tos_again(void) { return start(); }      /* grSstWinOpen after grSstWinClose: before the chip is touched */
 #ifndef GR_MIN_RESOLUTION               /* Glide 2 */
 #define GR_MIN_RESOLUTION 0
 #define GR_MAX_RESOLUTION 0xF

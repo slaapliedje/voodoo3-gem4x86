@@ -880,6 +880,13 @@ GR_ENTRY(grSstWinOpen, FxBool, ( FxU32                   hWnd,
      * board and re-cache our hw pointers.  
      */
     if (!gc->hwInitP) {
+#ifdef TOS_GLIDE_DLL
+      extern FxBool tos_again(void);
+      if (!tos_again()) {
+        GrErrorCallback( FN_NAME": the screen is not free.", FXFALSE );
+        GR_RETURN( FXFALSE );
+      }
+#endif
       if (!hwcMapBoard(bInfo, HWC_BASE_ADDR_MASK)) {
         GDBG_INFO( gc->myLevel, "Failed to re-map the hw.\n" );
         GrErrorCallback( FN_NAME": Failed to re-map the hw.", FXFALSE );
