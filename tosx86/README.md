@@ -11,6 +11,6 @@ For the Voodoo 3 and Banshee (h3) on [gem4x86](https://github.com/slaapliedje/ge
 
 `GLIDE2X.DLL` works on gem4x86 only, not on Windows: the kernel lends it the screen and the card (`tosx86/fxtos.c`).
 
-Tried on one PC, an AMD K6-III+ with a Voodoo 3: Unreal Tournament and Myth: The Fallen Lords (Windows), Tomb Raider (DOS). There is no 3DNow! code in it yet.
+Tried on one PC, an AMD K6-III+ with a Voodoo 3: Unreal Tournament, Myth: The Fallen Lords and Myth II (Windows), Tomb Raider (DOS). There is no 3DNow! code in it yet.
 
 The licence is 3dfx's, in `LICENSE`: changes to Glide stay open. Without any warranty.
