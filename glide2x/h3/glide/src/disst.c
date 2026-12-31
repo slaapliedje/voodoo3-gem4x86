@@ -128,6 +128,9 @@ GR_DIENTRY(grSstQueryBoards, FxBool, ( GrHwConfiguration *hwc ))
 ** grSstQueryHardware
 **
 */
+#ifdef TOS_GLIDE_DLL
+__declspec(dllimport) void *__stdcall GetModuleHandleA(const char *);
+#endif
 GR_DIENTRY(grSstQueryHardware, FxBool, ( GrHwConfiguration *hwc ))
 {
   FxBool retVal;
@@ -138,6 +141,12 @@ GR_DIENTRY(grSstQueryHardware, FxBool, ( GrHwConfiguration *hwc ))
   retVal = _GlideRoot.hwConfig.num_sst > 0;
   *hwc = _GlideRoot.hwConfig;
 
+  #ifdef TOS_GLIDE_DLL
+  /* 3dfx's OpenGL driver for Quake (OPENGL32.DLL, 1997) knows boards with 2 or 4 MB for the picture, and none with more */
+  if (GetModuleHandleA("OPENGL32.DLL") && hwc->num_sst > 0 && hwc->SSTs[0].type == GR_SSTTYPE_VOODOO &&
+      hwc->SSTs[0].sstBoard.VoodooConfig.fbRam > 4)
+    hwc->SSTs[0].sstBoard.VoodooConfig.fbRam = 4;
+#endif
   return retVal;
 
 } /* grSstQueryHardware */
